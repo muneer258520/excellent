@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة Excellent التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, #1a6fc4 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-left: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        
+        /* المحتوى الرئيسي */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1522881193457-37ae97c905bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #004d99;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #444;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #004d99;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #003366;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #004d99;
+            color: #004d99;
+        }
+        
+        .btn-outline:hover {
+            background: #004d99;
+            color: white;
+        }
+        
+        /* الأقسام */
+        .departments {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #004d99;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #004d99;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .department-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1a6fc4 0%, #004d99 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .specialty-list {
+            list-style: none;
+        }
+        
+        .specialty-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .specialty-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .specialty-list li i {
+            color: #004d99;
+            margin-left: 10px;
+        }
+        
+        /* نموذج الاتصال */
+        .contact {
+            background: #eef5ff;
+            padding: 60px 0;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #003366;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ffd700;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* responsive design */
+        @media (max-width: 768px) {
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .department-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>منصة Excellent التعليمية</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#departments">التخصصات</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>مرحباً بكم في منصة Excellent التعليمية</h2>
+            <p>منصة متخصصة تقدم برامج تعليمية متميزة في مجالات المالية والهندسة والآداب والعلوم التربوية لتطوير مهاراتك وبناء مستقبلك المهني</p>
+            <div>
+                <a href="#departments" class="btn">اكتشف التخصصات</a>
+                <a href="#contact" class="btn btn-outline">سجل الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأقسام -->
+    <section class="departments" id="departments">
+        <div class="container">
+            <h2 class="section-title">أقسام المنصة</h2>
+            
+            <div class="department-cards">
+                <!-- قسم التخصصات المالية -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>التخصصات المالية</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="specialty-list">
+                            <li><i class="fas fa-arrow-left"></i> الدعم اللوجستي</li>
+                            <li><i class="fas fa-arrow-left"></i> إدارة أعمال</li>
+                            <li><i class="fas fa-arrow-left"></i> محاسبة</li>
+                            <li><i class="fas fa-arrow-left"></i> اقتصاد رقمي</li>
+                            <li><i class="fas fa-arrow-left"></i> علوم جمركية</li>
+                            <li><i class="fas fa-arrow-left"></i> إدارة تزويد</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- قسم التخصصات الهندسية -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>التخصصات الهندسية</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="specialty-list">
+                            <li><i class="fas fa-arrow-left"></i> الطاقة المتجددة</li>
+                            <li><i class="fas fa-arrow-left"></i> إنشاءات وترميم المباني</li>
+                            <li><i class="fas fa-arrow-left"></i> الأمن السيبراني</li>
+                            <li><i class="fas fa-arrow-left"></i> مساحة وكميات</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- قسم الآداب -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>قسم الآداب</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="specialty-list">
+                            <li><i class="fas fa-arrow-left"></i> آداب إنجليزي</li>
+                            <li><i class="fas fa-arrow-left"></i> آداب اللغة العربية</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- قسم العلوم التربوية -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>العلوم التربوية</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="specialty-list">
+                            <li><i class="fas fa-arrow-left"></i> اضطرابات التوحد</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج الاتصال -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" placeholder="أدخل رقم هاتفك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">القسم المهتم به</label>
+                        <select id="department">
+                            <option value="">اختر القسم</option>
+                            <option value="financial">التخصصات المالية</option>
+                            <option value="engineering">التخصصات الهندسية</option>
+                            <option value="arts">قسم الآداب</option>
+                            <option value="education">العلوم التربوية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" placeholder="أدخل رسالتك أو استفسارك"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p>منصة Excellent التعليمية - جميع الحقوق محفوظة &copy; 2023</p>
+                <p class="copyright">تم إنشاء هذا الموقع لعرض التخصصات التعليمية المتنوعة التي تقدمها المنصة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود جافاسكريبت بسيط للتفاعل مع النموذج
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('شكراً لتواصلكم معنا! سنرد عليكم في أقرب وقت ممكن.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
